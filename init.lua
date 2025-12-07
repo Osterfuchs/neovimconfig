@@ -28,12 +28,19 @@ vim.opt.relativenumber = true
 require('lazy').setup({
 	{
 		'nvim-telescope/telescope.nvim', tag = '0.1.8',
-		depencies = {
-			{'nvim-lua/plenary.nvim'}
+		dependencies = {
+			{ 'nvim-lua/plenary.nvim' }
 		}
 	},
-	'mason-org/mason.nvim',
-	'mason-org/mason-lspconfig.nvim',
+	{
+		'mason-org/mason-lspconfig.nvim',
+		opts = {
+			ensure_installed = { "clangd" },
+		},
+		dependencies = {
+			{ "mason-org/mason.nvim", }
+		},
+	},
 	'neovim/nvim-lspconfig',
 	'hrsh7th/nvim-cmp',
 	'hrsh7th/cmp-nvim-lsp',

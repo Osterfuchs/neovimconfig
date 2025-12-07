@@ -43,13 +43,11 @@ require('cmp').setup({
       vim.snippet.expand(args.body)
 		end,
   },
-  -- mapping = cmp.mapping.preset.insert({}),
 })
 vim.lsp.config('clangd', {
 	capabilities = require("cmp_nvim_lsp").default_capabilities(),
 	init_options = {
 		clangFileStatus = true,
---		fallbackGlads = { "-std=c17", "-xc", "-Wall"}
 		fallbackGlads = { "-xc", "-Wall"}
 	}
 })
