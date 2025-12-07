@@ -20,29 +20,28 @@ vim.opt.rtp:prepend(lazypath)
 -- This is also a good place to setup other settings (vim.opt)
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
-vim.opt.signcolumn = number
+vim.opt.signcolumn = 'yes:2'
 vim.opt.number = true
 vim.opt.relativenumber = true
 
 -- Setup lazy.nvim
 require('lazy').setup({
 	{
-		'nvim-telescope/telescope.nvim', tag = '0.1.8',
+		'nvim-telescope/telescope.nvim',
 		dependencies = {
-			{ 'nvim-lua/plenary.nvim' }
+			'nvim-lua/plenary.nvim',
 		}
 	},
 	{
 		'mason-org/mason-lspconfig.nvim',
 		dependencies = {
-			{ "mason-org/mason.nvim", }
+			'mason-org/mason.nvim',
+			'neovim/nvim-lspconfig',
 		},
 	},
-	'neovim/nvim-lspconfig',
+	'theprimeagen/harpoon',
 	'hrsh7th/nvim-cmp',
 	'hrsh7th/cmp-nvim-lsp',
-	'nvim-treesitter/nvim-treesitter',
-	'theprimeagen/harpoon',
 	'lewis6991/gitsigns.nvim',
 	'EdenEast/nightfox.nvim',
 })
