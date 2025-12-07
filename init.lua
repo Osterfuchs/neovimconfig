@@ -20,9 +20,15 @@ vim.opt.rtp:prepend(lazypath)
 -- This is also a good place to setup other settings (vim.opt)
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
-vim.opt.signcolumn = 'yes:2'
+vim.opt.signcolumn = 'yes:2' -- one for git symbols one for compiler labels
 vim.opt.number = true
 vim.opt.relativenumber = true
+
+-- open errors and warning messages in new buffer
+vim.keymap.set("n", "<leader>d", function()
+	vim.diagnostic.setloclist()
+	vim.cmd("lopen") -- reenter diagnostics if already open
+end, { desc = "Open diagnostics list" } )
 
 -- Setup lazy.nvim
 require('lazy').setup({
