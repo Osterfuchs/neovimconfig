@@ -52,6 +52,3 @@ require('lazy').setup({
 	'EdenEast/nightfox.nvim',
 	'tpope/vim-surround',
 })
-
--- load user configurations
-require("colorscheme")
