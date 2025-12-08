@@ -50,6 +50,7 @@ require('lazy').setup({
 	'hrsh7th/cmp-nvim-lsp',
 	'lewis6991/gitsigns.nvim',
 	'EdenEast/nightfox.nvim',
+	'tpope/vim-surround',
 })
 
 -- load user configurations
